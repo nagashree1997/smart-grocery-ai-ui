@@ -1,0 +1,1 @@
+window.APP_CONFIG = { apiBaseUrl: "http://api.example.com/smart-grocery/api" };

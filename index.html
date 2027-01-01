@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176a48">
+
+    <title>FreshBasket | Smart Grocery</title>
+
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="topline">
+        Fresh picks, smarter shopping
+        <span>✦</span>
+        Made simple
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a class="brand"
+           href="./index.html"
+           aria-label="FreshBasket home">
+
+            <span class="brand-icon">✳</span>
+
+            <span>
+                fresh<span class="accent">basket</span>
+                <small>SMART GROCERY</small>
+            </span>
+
+        </a>
+
+        <nav aria-label="Primary navigation">
+            <a href="#products">Shop groceries</a>
+            <a href="#how">How it works</a>
+        </nav>
+
+        <button
+            class="cart-trigger"
+            id="cartOpen"
+            type="button">
+
+            🛒 Cart
+            <span id="cartCount">0</span>
+
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    ✦ YOUR EVERYDAY MARKET, REIMAGINED
+                </span>
+
+                <h1>
+                    Good food.<br>
+                    <em>Better days.</em>
+                </h1>
+
+                <p>
+                    Everything you need for your kitchen,
+                    beautifully organized. Browse fresh
+                    essentials and build your basket
+                    in seconds.
+                </p>
+
+                <a class="primary-btn" href="#products">
+                    Explore groceries
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>8</strong>
+                        <small>Everyday essentials</small>
+                    </div>
+
+                    <div>
+                        <strong>5</strong>
+                        <small>Grocery categories</small>
+                    </div>
+
+                    <div>
+                        <strong>100%</strong>
+                        <small>Easy shopping</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <span class="art-leaf leaf-one">🌿</span>
+
+                <span class="art-fruit fruit-one">🍎</span>
+                <span class="art-fruit fruit-two">🥑</span>
+                <span class="art-fruit fruit-three">🍋</span>
+                <span class="art-fruit fruit-four">🥕</span>
+
+                <div class="art-tag">
+                    FRESH & SIMPLE
+                    <b>✳</b>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works Section -->
+        <section class="how-section" id="how">
+
+            <div class="how-header">
+
+                <span class="eyebrow">
+                    SHOPPING MADE SIMPLE
+                </span>
+
+                <h2>
+                    How FreshBasket Works<span class="dot">.</span>
+                </h2>
+
+                <p>
+                    Your grocery shopping experience,
+                    simplified into three easy steps.
+                </p>
+
+            </div>
+
+            <div class="steps-container">
+
+                <!-- Step 1 -->
+                <article class="step-card">
+
+                    <span class="step-number">01</span>
+
+                    <div class="step-icon" aria-hidden="true">
+                        🔍
+                    </div>
+
+                    <h3>Browse Groceries</h3>
+
+                    <p>
+                        Explore available grocery products.
+                        Search by name or filter by category
+                        to find exactly what you need.
+                    </p>
+
+                </article>
+
+                <!-- Step 2 -->
+                <article class="step-card">
+
+                    <span class="step-number">02</span>
+
+                    <div class="step-icon" aria-hidden="true">
+                        🛒
+                    </div>
+
+                    <h3>Build Your Basket</h3>
+
+                    <p>
+                        Add your favorite products to the cart.
+                        Our Spring Boot backend validates
+                        quantities against available stock.
+                    </p>
+
+                </article>
+
+                <!-- Step 3 -->
+                <article class="step-card">
+
+                    <span class="step-number">03</span>
+
+                    <div class="step-icon" aria-hidden="true">
+                        ✅
+                    </div>
+
+                    <h3>Review Your Cart</h3>
+
+                    <p>
+                        View your selected items, quantities,
+                        and total price calculated by the
+                        backend. Remove items whenever needed.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="how-action">
+
+                <a href="#products" class="primary-btn">
+                    Start Shopping ↗
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Product Catalog -->
+        <section class="catalog" id="products">
+
+            <div class="section-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        THE GOOD STUFF
+                    </span>
+
+                    <h2>
+                        Shop our essentials<span class="dot">.</span>
+                    </h2>
+
+                    <p>
+                        Find exactly what your kitchen needs.
+                    </p>
+
+                </div>
+
+                <!-- Search -->
+                <div class="search-wrap">
+
+                    <label for="search">
+                        Search groceries
+                    </label>
+
+                    <input
+                        id="search"
+                        type="search"
+                        placeholder="⌕ Search products..."
+                        autocomplete="off">
+
+                </div>
+
+            </div>
+
+            <!-- Category Filters -->
+            <div
+                class="filters"
+                id="filters"
+                role="group"
+                aria-label="Product categories">
+
+                <button
+                    type="button"
+                    class="active"
+                    data-category="">
+                    All products
+                </button>
+
+                <button
+                    type="button"
+                    data-category="Fruits">
+                    Fruits
+                </button>
+
+                <button
+                    type="button"
+                    data-category="Dairy">
+                    Dairy
+                </button>
+
+                <button
+                    type="button"
+                    data-category="Bakery">
+                    Bakery
+                </button>
+
+                <button
+                    type="button"
+                    data-category="Grains">
+                    Grains
+                </button>
+
+                <button
+                    type="button"
+                    data-category="Vegetables">
+                    Vegetables
+                </button>
+
+            </div>
+
+            <!-- Product Count -->
+            <p
+                class="results"
+                id="resultCount"
+                aria-live="polite">
+
+                Loading products...
+
+            </p>
+
+            <!-- Products Loaded From Spring Boot -->
+            <div
+                class="product-grid"
+                id="productGrid"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="brand footer-brand">
+
+            <span class="brand-icon">✳</span>
+
+            <span>
+                fresh<span class="accent">basket</span>
+            </span>
+
+        </div>
+
+        <p>
+            Simple groceries. Thoughtful technology.
+        </p>
+
+        <small>
+            Smart Grocery portfolio experience
+            · Powered by Spring Boot
+        </small>
+
+    </footer>
+
+
+    <!-- Cart Overlay -->
+    <div
+        class="overlay"
+        id="overlay"
+        hidden>
+    </div>
+
+
+    <!-- Shopping Cart Panel -->
+    <aside
+        class="cart-panel"
+        id="cartPanel"
+        aria-label="Shopping cart"
+        aria-hidden="true">
+
+        <div class="cart-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR SELECTION
+                </span>
+
+                <h2>My basket</h2>
+
+            </div>
+
+            <button
+                id="cartClose"
+                class="icon-btn"
+                type="button"
+                aria-label="Close cart">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <!-- Cart Items -->
+        <div
+            class="cart-lines"
+            id="cartLines">
+        </div>
+
+        <!-- Cart Total -->
+        <div class="cart-bottom">
+
+            <div class="cart-total">
+
+                <span>Subtotal</span>
+
+                <strong id="cartTotal">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+            <p>
+                Cart totals are calculated by the backend.
+            </p>
+
+            <button
+                type="button"
+                id="continueShopping"
+                class="primary-btn full">
+
+                Continue shopping ↗
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Notification Toast -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- Application Configuration -->
+    <script src="./config/env.js"></script>
+
+    <!-- Main JavaScript -->
+    <script
+        type="module"
+        src="./js/main.js">
+    </script>
+
+</body>
+</html>
