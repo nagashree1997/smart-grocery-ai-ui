@@ -136,17 +136,26 @@ CORS is configured on the **Spring Boot backend**, not in this frontend reposito
 | Cart does not update | Check `/cart` endpoints and backend error responses |
 | Module loading errors | Serve the project over HTTP rather than opening `index.html` directly as a local file |
 
+## AI recipe integration (Phase 1)
+
+The UI covers both the core **FreshBasket grocery experience** (`index.html`) and the **AI recipe flow** (`recipes.html`), connecting to two separately hosted backends:
+
+- **Grocery & Cart UI (`index.html` -> Spring Boot API):** Browse products, manage the cart, and read cart state from `http://localhost:8080/smart-grocery/api/cart`.
+- **Recipe AI UI (`recipes.html` -> FastAPI Service):** Pulls cart item names (`items[].name`) from the Java backend—or accepts manual ingredients—then calls `POST http://localhost:8000/api/v1/recipes/suggest` and `POST http://localhost:8000/api/v1/recipes/details` to show ingredients, availability, instructions, and tips.
+- Uses an in-memory, expiring suggestion store on the AI backend (no RAG/ChromaDB in Phase 1). Never expose `GEMINI_API_KEY` in frontend code.
+
 ## Current review scope
 
-The frontend files `main.js`, `apiClient.js`, `productApi.js`, `cartApi.js`, `config.js`, `env.js`, and `index.html` were reviewed for obvious HTML-injection patterns. No obvious DOM-based XSS issue was found in those files. **This is not a penetration test or a guarantee that the full application is secure.** Backend code and runtime behavior require separate review.
+The frontend files `main.js`, `apiClient.js`, `productApi.js`, `cartApi.js`, `config.js`, `env.js`, and `index.html` were reviewed for obvious HTML-injection patterns. No obvious DOM-based XSS issue was found in those files. **This is not a penetration test or a guarantee that the full application is secure.** Backend code, runtime behavior, and the new `recipes.html` page require separate review.
 
 ## Future enhancements
 
 - Product images and additional product details.
 - Cart persistence and checkout flow.
+- AI Phase 2 features (dietary filters, quantity/synonym matching, and RAG-backed suggestions).
 - Automated frontend tests and accessibility checks.
 - Backend security and integration tests.
 
 ## Project status
 
-Frontend integrated with a separately hosted Spring Boot grocery API for local development.
+Both UI flows (grocery catalog/cart and AI recipe suggestions) are integrated for local development with the **Spring Boot grocery API** (`localhost:8080`) and **FastAPI Gemini Recipe AI service** (`localhost:8000`).

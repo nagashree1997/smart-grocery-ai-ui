@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI Recipes | FreshBasket</title>
+    <link rel="stylesheet" href="./css/recipes.css">
+</head>
+
+<body>
+    <header><a href="./index.html" class="brand">✳ fresh<span>basket</span></a><a href="./index.html">← Back to
+            groceries</a></header>
+    <main>
+        <div class="intro"><span class="tag">✦ YOUR AI KITCHEN ASSISTANT</span>
+            <h1>What's cooking today?</h1>
+            <p>Discover meals from your basket or tell us what ingredients you have.</p>
+        </div>
+        <section class="panel">
+            <h2>Choose your ingredients</h2>
+            <div class="actions"><button type="button" id="useCart">🛒 Use my cart</button><button type="button"
+                    id="manualMode" class="secondary">✎ Enter manually</button></div><label
+                for="ingredients">Ingredients (comma-separated)</label><textarea id="ingredients" rows="3"
+                placeholder="Rice, Eggs, Tomatoes"></textarea><button type="button" id="findRecipes" class="primary">✨
+                Find recipes</button>
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+        <section id="suggestions" hidden>
+            <h2>Recipes you could make</h2>
+            <div id="recipeCards" class="cards"></div>
+        </section>
+        <section id="detail" hidden><button id="backToSuggestions" class="secondary" type="button">← Back to
+                suggestions</button>
+            <div id="detailBody"></div>
+        </section>
+    </main>
+    <footer>FreshBasket · Powered by Gemini and FastAPI</footer>
+    <script src="./config/env.js"></script>
+    <script type="module" src="./js/recipes.js"></script>
+</body>
+
+</html>
